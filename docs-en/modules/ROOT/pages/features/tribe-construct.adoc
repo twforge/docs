@@ -44,6 +44,55 @@ Click a member to see:
 * Recent activity
 * Contribution to tribe
 
+== Troops[[troops]]
+
+Under *Tribe Construct → Troops* (Planner and above), you can import the troops of your whole tribe.
+They are used for action planning and on the map.
+The import uses the script *collect troops* from the in-game script library.
+
+=== Add the Script to Your Quickbar
+
+. In the game, open *Settings → Script library*.
+. Search for *collect troops* (by Rafsaf).
+. Add the script to your quickbar.
+
+=== Collect Troops with the Script
+
+TIP: To use the script, you need at least tribe leadership rights in the game.
+You can also only collect troops if the tribe members have shared their troops or defense with the tribe leadership under *Settings → Tribe settings*.
+
+. In the game, go to *Tribe → Members → Troops* or *Defence*.
+. Click the script in your quickbar.
+. Check the <<script-settings,settings>> and click *Run*.
+. Copy the whole text from the result window.
+
+NOTE: Players who have not shared their troops or defense are missing from the export.
+The script lists them in the result window.
+
+=== Script Settings[[script-settings]]
+
+* *Show first line*: Leave this option off for both troops and defense. The line is not read, and coordinates in it can make the upload fail.
+* *Removed players* and *Allowed players*: Leave both fields empty. Left-out players are missing from the export, and saving removes their previous entries.
+* *Cache*: Turn it off if you need fresh numbers or have changed settings. Otherwise, the script shows the old result until the cache time is over.
+* *Show nicknames* and *Language*: You can choose both freely.
+
+=== Paste Troops into TW Forge
+
+. In TW Forge, open *Tribe Construct → Troops* and paste the copied text into the text field.
+. Under *Type*, choose whether to save the data as *Troops* or *Defense*.
+. Click *Save*.
+
+The imported data is shown in two tables (*Troops* and *Defense*).
+For defense, only the troops *in the village* are read, not the troops *on their way*.
+
+IMPORTANT: *Saving overwrites* all previous entries of the selected type.
+To plan with several in-game tribes, paste the exports of all tribes *one after another into the same text field* and click *Save* once at the end.
+Start a *new line* for each export, otherwise the first village of the next export is lost.
+
+TIP: You do not have to upload troops as troops and defense as defense.
+The troop filter in the action planner only uses the *Troops* data.
+If you also want to plan with defense there, collect the defense with the script and save it as *Troops*.
+
 == Tips
 
 * Check member activity before assigning operation roles

@@ -177,51 +177,48 @@ Gründer-Rechte umfassen die höchste Kontrolle über das Konstrukt:
 
 Im Bereich *Truppen* (ab Planer) können die Truppen des gesamten Stammes eingelesen werden.
 Sie werden für die xref:features/action-planner/source.adoc#dorftruppen[Aktionsplanung] und die xref:features/map.adoc[Karte] verwendet.
-Das Einlesen erfolgt über ein erlaubtes Schnellleisten-Script.
+Das Einlesen erfolgt über das Script *collect troops* aus der Scriptbibliothek im Spiel.
 
-TIP: Du benötigst das erlaubte Schnellleisten-Script *tribe-troop-counter*, das du im Forum findest:
-https://forum.tribalwars.net/index.php?threads/download-tribe-info.285469/[Download Tribe Info].
-Der Link ist auch direkt auf der Truppen-Seite hinterlegt (*Foren-Thread*).
+=== Script zur Schnellleiste hinzufügen
+
+. Öffne im Spiel *Einstellungen → Scriptbibliothek*.
+. Suche nach *collect troops* (von Rafsaf).
+. Füge das Script deiner Schnellleiste hinzu.
 
 === Truppen mit dem Script auslesen
-
-Füge zunächst den Code aus dem Punkt *Quickbar Entry* des Forumsbeitrags in deine Browser-Schnellleiste oder in die Schnellleiste in "Die Stämme" ein.
-
-image::features/tribe-construct/script-installieren.png[Script als Schnellleisten-Eintrag einfügen]
 
 TIP: Um das Script benutzen zu können, benötigst du ingame mindestens Stammesführungsrechte.
 Außerdem kannst du die Truppen nur auslesen, wenn die Stammesmitglieder unter *Einstellungen → Stammeseinstellungen* ihre Truppen bzw. Verteidigung für die Stammesführung freigegeben haben.
 
-Gehe danach ingame auf *Stamm → Mitglieder* und klicke auf den Schnellleisten-Eintrag.
-Es öffnet sich folgendes Fenster:
+. Gehe im Spiel zu *Stamm → Mitglieder → Truppen* oder *Verteidigung*.
+. Klicke in der Schnellleiste auf das Script.
+. Prüfe die <<script-einstellungen,Einstellungen>> und klicke auf *Starten*.
+. Kopiere den kompletten Text aus dem Ergebnisfenster.
 
-image::features/tribe-construct/tribe-info-script.png[Dialog des Tribe-Info-Scripts mit der Auswahl Troops / Defenses]
+NOTE: Spieler, die ihre Truppen oder Verteidigung nicht freigegeben haben, fehlen im Export.
+Das Script listet sie im Ergebnisfenster auf.
 
-Hier wählst du, ob die zum Dorf gehörenden Truppen (*Troops*) oder die im Dorf stehenden Truppen (*Defenses*) ausgelesen werden sollen.
-Sollten Filter eingestellt sein, lösche alle Filter, bis keiner mehr angezeigt wird.
-Klicke dann auf *Read Data* und warte, bis das Script alle Truppen ausgelesen hat (je nach Dorfmenge 5 bis 30 Sekunden).
-Der Output sieht in etwa so aus:
+=== Einstellungen im Script[[script-einstellungen]]
 
-image::features/tribe-construct/tribe-info-script-example-troops.png[Beispiel-Output des Scripts mit einer Zeile pro Dorf]
-
-TIP: Bekanntes Problem: Bei der ersten Benutzung des Scripts kann es sein, dass das Outputfeld lediglich den Header (Coords, Player, ...) enthält.
-Wähle in dem Fall im Script-Dialog einmal *Read defenses in the village* aus und danach wieder *Read troops of the village* - das behebt das Problem in den meisten Fällen.
-
-WARNING: Das Script funktioniert nur bis 1000 Dörfer pro Spieler, alles darüber wird nicht ausgelesen.
+* *Erste Zeile anzeigen*: Lass die Option bei Truppen und Verteidigung aus. Die Zeile wird nicht eingelesen, und mit Koordinaten darin kann der Upload fehlschlagen.
+* *Entfernte Spieler* und *Erlaubte Spieler*: Lass beide Felder leer. Ausgelassene Spieler fehlen im Export, und beim Speichern gehen ihre bisherigen Einträge verloren.
+* *Zwischenspeicher*: Schalte ihn aus, wenn du aktuelle Zahlen brauchst oder Einstellungen geändert hast. Sonst zeigt das Script bis zum Ablauf der Cache-Zeit das alte Ergebnis.
+* *Nicknamen anzeigen* und *Sprache*: Beides kannst du frei wählen.
 
 === Truppen in TW Forge einfügen
 
-image::features/tribe-construct/import-troops.png[Truppen-Seite in TW Forge mit Textfeld, Typ-Auswahl und Speichern-Button]
+image::features/tribe-construct/import-troops.png[Auswahl des Typs mit Truppen und Verteidigung, daneben der Speichern-Button]
 
-Kopiere den Output des Scripts (direkt aus der Vorschau oder aus der gespeicherten .csv-Datei mit `Strg` + `A`, `Strg` + `C`) und füge ihn auf TW Forge unter *Stammeskonstrukt → Truppen* in das Textfeld ein.
-Wähle unter *Typ*, ob die Daten als *Truppen* oder als *Verteidigung* gespeichert werden sollen, und klicke auf *Speichern*.
+. Öffne in TW Forge *Stammeskonstrukt → Truppen* und füge den kopierten Text in das Textfeld ein.
+. Wähle unter *Typ*, ob die Daten als *Truppen* oder als *Verteidigung* gespeichert werden sollen.
+. Klicke auf *Speichern*.
 
-Die eingelesenen Daten werden darunter in zwei Tabellen (*Truppen* und *Verteidigung*) angezeigt.
+Die eingelesenen Daten werden in zwei Tabellen (*Truppen* und *Verteidigung*) angezeigt.
+Von der Verteidigung werden nur die Truppen *im Dorf* übernommen, nicht die Truppen *unterwegs*.
 
 IMPORTANT: *Speichern überschreibt* alle bisherigen Einträge des gewählten Typs.
-Willst du mehrere Ingame-Stämme verplanen, füge die Outputs aller Stämme *nacheinander in dasselbe Textfeld* ein und klicke erst am Ende einmal auf *Speichern*.
-
-TIP: Stehen bei einzelnen Spielern anstelle von Truppenzahlen Fragezeichen (`?`), teilt der Spieler seine Truppen bzw. Verteidigung ingame nicht mit dem Stamm.
+Willst du mehrere Ingame-Stämme verplanen, füge die Exporte aller Stämme *nacheinander in dasselbe Textfeld* ein und klicke erst am Ende einmal auf *Speichern*.
+Beginne dabei für jeden Export eine *neue Zeile*, sonst geht das erste Dorf des nächsten Exports verloren.
 
 TIP: Du bist nicht verpflichtet, Truppen als Truppen und Verteidigung als Verteidigung hochzuladen.
 Der Truppen-Filter im Aktionsplaner unter xref:features/action-planner/source.adoc#dorftruppen[Herkunft → Dorftruppen] arbeitet ausschließlich mit dem Datensatz *Truppen*.
